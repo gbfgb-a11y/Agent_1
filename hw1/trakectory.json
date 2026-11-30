@@ -1,0 +1,193 @@
+{
+  "total_steps": 14,
+  "total_time_ms": 27358,
+  "trajectory": [
+    {
+      "step": 1,
+      "node": "agent",
+      "input": "USER: Додай завдання \"Зварити суп\".",
+      "output": "Tool call requested",
+      "tool_calls": [
+        {
+          "call_name": "add_task",
+          "args": {
+            "Task": "Зварити суп"
+          }
+        }
+      ],
+      "timestamp": "2026-11-30T13:35:20.899742+00:00",
+      "elapsed_ms": 1390
+    },
+    {
+      "step": 2,
+      "node": "agent",
+      "input": "USER: Додай завдання \"Зварити суп\".\nAGENT: \nTOOL (add_task): {\"success\": true, \"message\": \"Інструмент успішно виконався.\", \"task\": {\"task\": \"Зварити суп\", \"urgency\": \"Low\", \"deadline\": null, \"task_id\": \"c27fe187\", \"status\": \"Pending\", \"created_at\": \"2026-11-30T13:35:20.903758+00:00\"}}",
+      "output": "Додано завдання «Зварити суп».",
+      "tool_calls": [],
+      "timestamp": "2026-11-30T13:35:23.898357+00:00",
+      "elapsed_ms": 4390
+    },
+    {
+      "step": 3,
+      "node": "agent",
+      "input": "USER: Додай завдання \"Помити посуд\", а потім \"Прибрати кімнату\".",
+      "output": "Tool call requested",
+      "tool_calls": [
+        {
+          "call_name": "add_task",
+          "args": {
+            "Task": "Помити посуд"
+          }
+        }
+      ],
+      "timestamp": "2026-11-30T13:35:26.049707+00:00",
+      "elapsed_ms": 6547
+    },
+    {
+      "step": 4,
+      "node": "agent",
+      "input": "USER: Додай завдання \"Помити посуд\", а потім \"Прибрати кімнату\".\nAGENT: \nTOOL (add_task): {\"success\": true, \"message\": \"Інструмент успішно виконався.\", \"task\": {\"task\": \"Помити посуд\", \"urgency\": \"Low\", \"deadline\": null, \"task_id\": \"075b0930\", \"status\": \"Pending\", \"created_at\": \"2026-11-30T13:35:26.052725+00:00\"}}",
+      "output": "Tool call requested",
+      "tool_calls": [
+        {
+          "call_name": "add_task",
+          "args": {
+            "Task": "Прибрати кімнату"
+          }
+        }
+      ],
+      "timestamp": "2026-11-30T13:35:27.041870+00:00",
+      "elapsed_ms": 7530
+    },
+    {
+      "step": 5,
+      "node": "agent",
+      "input": "USER: Додай завдання \"Помити посуд\", а потім \"Прибрати кімнату\".\nAGENT: \nTOOL (add_task): {\"success\": true, \"message\": \"Інструмент успішно виконався.\", \"task\": {\"task\": \"Помити посуд\", \"urgency\": \"Low\", \"deadline\": null, \"task_id\": \"075b0930\", \"status\": \"Pending\", \"created_at\": \"2026-11-30T13:35:26.052725+00:00\"}}\nAGENT: \nTOOL (add_task): {\"success\": true, \"message\": \"Інструмент успішно виконався.\", \"task\": {\"task\": \"Прибрати кімнату\", \"urgency\": \"Low\", \"deadline\": null, \"task_id\": \"ec23cde6\", \"",
+      "output": "Додано завдання в зазначеному порядку: «Помити посуд», потім «Прибрати кімнату».",
+      "tool_calls": [],
+      "timestamp": "2026-11-30T13:35:29.976714+00:00",
+      "elapsed_ms": 10468
+    },
+    {
+      "step": 6,
+      "node": "agent",
+      "input": "USER: Отримай список моїх завдань і зміни статус завдання з ID aabbcc01 на «Завершено».",
+      "output": "Tool call requested",
+      "tool_calls": [
+        {
+          "call_name": "get_all_tasks",
+          "args": {}
+        }
+      ],
+      "timestamp": "2026-11-30T13:35:31.195055+00:00",
+      "elapsed_ms": 11687
+    },
+    {
+      "step": 7,
+      "node": "agent",
+      "input": "USER: Отримай список моїх завдань і зміни статус завдання з ID aabbcc01 на «Завершено».\nAGENT: \nTOOL (get_all_tasks): {\"success\": true, \"count\": 1, \"tasks\": [{\"task_id\": \"aabbcc01\", \"task\": \"Виконати домашнє завдання з машинного навчання\", \"urgency\": \"High\", \"status\": \"Pending\", \"deadline\": null, \"created_at\": \"2026-11-30T13:35:19.517966+00:00\"}]}",
+      "output": "Tool call requested",
+      "tool_calls": [
+        {
+          "call_name": "update_task_by_id",
+          "args": {
+            "id": "aabbcc01",
+            "status_changed": "Finished"
+          }
+        }
+      ],
+      "timestamp": "2026-11-30T13:35:32.416670+00:00",
+      "elapsed_ms": 12905
+    },
+    {
+      "step": 8,
+      "node": "agent",
+      "input": "USER: Отримай список моїх завдань і зміни статус завдання з ID aabbcc01 на «Завершено».\nAGENT: \nTOOL (get_all_tasks): {\"success\": true, \"count\": 1, \"tasks\": [{\"task_id\": \"aabbcc01\", \"task\": \"Виконати домашнє завдання з машинного навчання\", \"urgency\": \"High\", \"status\": \"Pending\", \"deadline\": null, \"created_at\": \"2026-11-30T13:35:19.517966+00:00\"}]}\nAGENT: \nTOOL (update_task_by_id): {\"success\": true, \"message\": \"Задача id:aabbcc01 була оновленна.\", \"tasks\": {\"task_id\": \"aabbcc01\", \"task\": \"Виконат",
+      "output": "Завдання з ID **aabbcc01** («Виконати домашнє завдання з машинного навчання») позначено як **завершене**.",
+      "tool_calls": [],
+      "timestamp": "2026-11-30T13:35:35.948003+00:00",
+      "elapsed_ms": 16437
+    },
+    {
+      "step": 9,
+      "node": "agent",
+      "input": "USER: Отримай список прострочених завдань, а потім видали завдання з ID aabbcc02.",
+      "output": "Tool call requested",
+      "tool_calls": [
+        {
+          "call_name": "get_all_tasks",
+          "args": {
+            "deadline_filter": "missed"
+          }
+        }
+      ],
+      "timestamp": "2026-11-30T13:35:37.339211+00:00",
+      "elapsed_ms": 17827
+    },
+    {
+      "step": 10,
+      "node": "agent",
+      "input": "USER: Отримай список прострочених завдань, а потім видали завдання з ID aabbcc02.\nAGENT: \nTOOL (get_all_tasks): {\"success\": true, \"count\": 1, \"tasks\": [{\"task_id\": \"aabbcc02\", \"task\": \"Подати навчальну роботу\", \"urgency\": \"High\", \"status\": \"Pending\", \"deadline\": 30, \"created_at\": \"2026-11-30T11:35:19.517966+00:00\"}]}",
+      "output": "Tool call requested",
+      "tool_calls": [
+        {
+          "call_name": "delete_task_by_id",
+          "args": {
+            "id": "aabbcc02"
+          }
+        }
+      ],
+      "timestamp": "2026-11-30T13:35:38.818253+00:00",
+      "elapsed_ms": 19312
+    },
+    {
+      "step": 11,
+      "node": "agent",
+      "input": "USER: Отримай список прострочених завдань, а потім видали завдання з ID aabbcc02.\nAGENT: \nTOOL (get_all_tasks): {\"success\": true, \"count\": 1, \"tasks\": [{\"task_id\": \"aabbcc02\", \"task\": \"Подати навчальну роботу\", \"urgency\": \"High\", \"status\": \"Pending\", \"deadline\": 30, \"created_at\": \"2026-11-30T11:35:19.517966+00:00\"}]}\nAGENT: \nTOOL (delete_task_by_id): {\"success\": true, \"message\": \"Задача id:aabbcc02 була видалена.\", \"tasks\": {\"task_id\": \"aabbcc02\", \"task\": \"Подати навчальну роботу\", \"urgency\": \"H",
+      "output": "Знайшов одне прострочене завдання: **«Подати навчальну роботу»** (ID `aabbcc02`, терміновість — висока). Видалив його.",
+      "tool_calls": [],
+      "timestamp": "2026-11-30T13:35:41.950428+00:00",
+      "elapsed_ms": 22437
+    },
+    {
+      "step": 12,
+      "node": "agent",
+      "input": "USER: Створи завдання \"Підготувати проєкт\", встанови йому високий пріоритет, а потім покажи всі мої завдання.",
+      "output": "Tool call requested",
+      "tool_calls": [
+        {
+          "call_name": "add_task",
+          "args": {
+            "Task": "Підготувати проєкт",
+            "Urgency": "High"
+          }
+        }
+      ],
+      "timestamp": "2026-11-30T13:35:43.013583+00:00",
+      "elapsed_ms": 23500
+    },
+    {
+      "step": 13,
+      "node": "agent",
+      "input": "USER: Створи завдання \"Підготувати проєкт\", встанови йому високий пріоритет, а потім покажи всі мої завдання.\nAGENT: \nTOOL (add_task): {\"success\": true, \"message\": \"Інструмент успішно виконався.\", \"task\": {\"task\": \"Підготувати проєкт\", \"urgency\": \"High\", \"deadline\": null, \"task_id\": \"6934eda9\", \"status\": \"Pending\", \"created_at\": \"2026-11-30T13:35:43.015586+00:00\"}}",
+      "output": "Tool call requested",
+      "tool_calls": [
+        {
+          "call_name": "get_all_tasks",
+          "args": {}
+        }
+      ],
+      "timestamp": "2026-11-30T13:35:43.943247+00:00",
+      "elapsed_ms": 24437
+    },
+    {
+      "step": 14,
+      "node": "agent",
+      "input": "USER: Створи завдання \"Підготувати проєкт\", встанови йому високий пріоритет, а потім покажи всі мої завдання.\nAGENT: \nTOOL (add_task): {\"success\": true, \"message\": \"Інструмент успішно виконався.\", \"task\": {\"task\": \"Підготувати проєкт\", \"urgency\": \"High\", \"deadline\": null, \"task_id\": \"6934eda9\", \"status\": \"Pending\", \"created_at\": \"2026-11-30T13:35:43.015586+00:00\"}}\nAGENT: \nTOOL (get_all_tasks): {\"success\": true, \"count\": 1, \"tasks\": [{\"task\": \"Підготувати проєкт\", \"urgency\": \"High\", \"deadline\": ",
+      "output": "Завдання **«Підготувати проєкт»** створено з високим пріоритетом.\n\nУсі ваші завдання:\n- **Підготувати проєкт** — високий пріоритет, очікує виконання.",
+      "tool_calls": [],
+      "timestamp": "2026-11-30T13:35:46.860400+00:00",
+      "elapsed_ms": 27343
+    }
+  ]
+}

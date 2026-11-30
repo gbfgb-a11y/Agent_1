@@ -1,0 +1,6 @@
+pip install langgraph langchain langchain-core "pydantic>=2.0"
+# Один з LLM-провайдерів (на вибір):
+pip install langchain-openai          # для OpenAI GPT-5.2
+pip install langchain-google-genai    # для Google Gemini
+pip install langchain-mistralai       # для Mistral
+pip install langchain-ollama          # для Ollama (локальна модель)

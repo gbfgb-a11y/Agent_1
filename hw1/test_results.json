@@ -1,0 +1,125 @@
+[
+    {
+        "test_id": "TC-001",
+        "query": "Додай завдання \"Зварити суп\".",
+        "expected": "Завдання створено.",
+        "actual": {
+            "answer": "Додано завдання «Зварити суп».",
+            "confidence": 1.0,
+            "sources": []
+        },
+        "status": "success",
+        "steps": 2,
+        "tool_calls": [
+            "add_task"
+        ],
+        "elapsed_ms": 4375,
+        "reached_5": false,
+        "timeout_reached": false,
+        "complexity": "simple"
+    },
+    {
+        "test_id": "TC-002",
+        "query": "Додай завдання \"Помити посуд\", а потім \"Прибрати кімнату\".",
+        "expected": "Створено два завдання.",
+        "actual": {
+            "answer": "Додано завдання в зазначеному порядку: «Помити посуд», потім «Прибрати кімнату».",
+            "confidence": 1.0,
+            "sources": []
+        },
+        "status": "success",
+        "steps": 3,
+        "tool_calls": [
+            "add_task",
+            "add_task",
+            "add_task"
+        ],
+        "elapsed_ms": 6077,
+        "reached_5": false,
+        "timeout_reached": false,
+        "complexity": "medium"
+    },
+    {
+        "test_id": "TC-003",
+        "query": "Отримай список моїх завдань і зміни статус завдання з ID aabbcc01 на «Завершено».",
+        "expected": "Статус завдання змінено на «Завершено».",
+        "actual": {
+            "answer": "Завдання з ID **aabbcc01** («Виконати домашнє завдання з машинного навчання») позначено як **завершене**.",
+            "confidence": 1.0,
+            "sources": [
+                "Список завдань",
+                "Результат оновлення статусу завдання"
+            ]
+        },
+        "status": "success",
+        "steps": 3,
+        "tool_calls": [
+            "add_task",
+            "add_task",
+            "add_task",
+            "get_all_tasks",
+            "update_task_by_id"
+        ],
+        "elapsed_ms": 5969,
+        "reached_5": false,
+        "timeout_reached": false,
+        "complexity": "medium"
+    },
+    {
+        "test_id": "TC-004",
+        "query": "Отримай список прострочених завдань, а потім видали завдання з ID aabbcc02.",
+        "expected": "Прострочене завдання знайдено та видалено.",
+        "actual": {
+            "answer": "Знайшов одне прострочене завдання: **«Подати навчальну роботу»** (ID `aabbcc02`, терміновість — висока). Видалив його.",
+            "confidence": 1.0,
+            "sources": [
+                "Список завдань",
+                "Результат видалення завдання"
+            ]
+        },
+        "status": "success",
+        "steps": 3,
+        "tool_calls": [
+            "add_task",
+            "add_task",
+            "add_task",
+            "get_all_tasks",
+            "update_task_by_id",
+            "get_all_tasks",
+            "delete_task_by_id"
+        ],
+        "elapsed_ms": 6000,
+        "reached_5": false,
+        "timeout_reached": false,
+        "complexity": "complex"
+    },
+    {
+        "test_id": "TC-005",
+        "query": "Створи завдання \"Підготувати проєкт\", встанови йому високий пріоритет, а потім покажи всі мої завдання.",
+        "expected": "Завдання створено, пріоритет змінено, список показано.",
+        "actual": {
+            "answer": "Завдання «Підготувати проєкт» створено з високим пріоритетом.\n\nУсі ваші завдання:\n- Підготувати проєкт — високий пріоритет, очікує виконання.",
+            "confidence": 1.0,
+            "sources": [
+                "Інструмент керування завданнями"
+            ]
+        },
+        "status": "success",
+        "steps": 3,
+        "tool_calls": [
+            "add_task",
+            "add_task",
+            "add_task",
+            "get_all_tasks",
+            "update_task_by_id",
+            "get_all_tasks",
+            "delete_task_by_id",
+            "add_task",
+            "get_all_tasks"
+        ],
+        "elapsed_ms": 4920,
+        "reached_5": false,
+        "timeout_reached": false,
+        "complexity": "complex"
+    }
+]
